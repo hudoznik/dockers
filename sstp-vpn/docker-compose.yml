@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  sstp-vpn:
+    build: .
+    container_name: sstp-vpn-server
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "80:80"
+      - "443:443"
+      - "5555:5555"
+      - "1194:1194/udp"
+      #- "1701:1701/udp"
+      #- "500:500/udp"
+    environment:
+      - ADMIN_PASSWORD=YourPassAdm
+      - USER_USERNAME=vpnuser
+      - USER_PASSWORD=YourPass
+      - PSK="YourPSKKey"
+      - DOMAIN_NAME=Domain.ru
+      #- HUB_NAME=StMark
+    volumes:
+      - ./backup.vpn_server.config:/usr/vpnserver/backup.vpn_server.config
+      - ./server_log:/usr/vpnserver/server_log
+      - ./letsencrypt:/etc/letsencrypt
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - vpn-net
+
+networks:
+  vpn-net:
+    driver: bridge
