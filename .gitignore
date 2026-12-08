@@ -1,0 +1,3 @@
+stp-vpn/backup*
+stp-vpn/server_log/*
+stp-vpn/letsencrypt/*
