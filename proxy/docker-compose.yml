@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  proxy1:
+    image: nginx:latest
+    container_name: proxy1
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+      - "8443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./proxy1/certs:/etc/nginx/certs:ro
+    networks:
+      net1:
+        ipv4_address: 172.20.1.10
+    cap_add:
+      - NET_ADMIN
+
+  # proxy2:
+  #   image: nginx:latest
+  #   container_name: proxy2
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8082:80"
+  #     - "8444:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./proxy2/certs:/etc/nginx/certs:ro
+  #   networks:
+  #     net2:
+  #       ipv4_address: 172.20.2.10
+  #   cap_add:
+  #     - NET_ADMIN
+
+  # proxy3:
+  #   image: nginx:latest
+  #   container_name: proxy3
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8083:80"
+  #     - "8445:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./proxy3/certs:/etc/nginx/certs:ro
+  #   networks:
+  #     net3:
+  #       ipv4_address: 172.20.3.10
+  #   cap_add:
+  #     - NET_ADMIN
+
+networks:
+  net1:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.1.0/24
+          gateway: 172.20.1.1
+  # net2:
+  #   driver: bridge
+  #   ipam:
+  #     config:
+  #       - subnet: 172.20.2.0/24
+  #         gateway: 172.20.2.1
+  # net3:
+  #   driver: bridge
+  #   ipam:
+  #     config:
+  #       - subnet: 172.20.3.0/24
+  #         gateway: 172.20.3.1
